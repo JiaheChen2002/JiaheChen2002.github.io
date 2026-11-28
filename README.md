@@ -11,6 +11,8 @@ deployed to GitHub Pages by GitHub Actions.
 | Route          | Source                                | What it shows                                    |
 | -------------- | ------------------------------------- | ------------------------------------------------ |
 | `/`            | `src/content/home/index.md`           | About, news, education, honors, contact links     |
+| `/blog`        | `src/content/blog/*.{md,mdx}`         | Post list grouped by year                         |
+| `/blog/<slug>` | same files                            | Post page with TOC, reading time, per-post OG     |
 | `/publications`| `src/content/publications/data.json`  | Papers grouped by year, with venue and CCF badges |
 | `/projects`    | `src/content/projects/data.json`      | Projects grouped by category                      |
 
@@ -48,6 +50,24 @@ No repository secrets are needed: the theme's GitHub/Bluesky/RSS loaders were re
 so CI never talks to the GitHub API.
 
 ## Editing content
+
+- **Blog posts** — drop a `.md`/`.mdx` file into `src/content/blog/`. The filename
+  becomes the URL (`my-post.md` → `/blog/my-post/`). Frontmatter:
+
+  ```yaml
+  ---
+  title: 'Post title'        # required, max 60 chars
+  pubDate: 2026-11-28        # required
+  description: 'One-liner shown in the list and meta tags'
+  tags: [research, notes]    # optional
+  draft: false               # true = hidden in production builds
+  toc: true                  # false = no table of contents
+  cover: ./cover.png         # optional cover image
+  ---
+  ```
+
+  Drafts are visible in `pnpm dev` but excluded from production builds and RSS.
+  `src/content/blog/hello-world.md` is a sample you can delete.
 
 - **Publications** — add an object to `src/content/publications/data.json`:
   `id`, `title`, `authors`, `venue`, `year`, optional `kind`, `ccf`, `note`, `link`.

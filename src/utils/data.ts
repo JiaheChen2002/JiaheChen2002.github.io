@@ -1,3 +1,5 @@
+import { getCollection } from 'astro:content'
+
 /**
  * Ensures that a value is a positive integer.
  */
@@ -31,6 +33,29 @@ export function getMinutesRead(
     : typeof minutesRead === 'number' && minutesRead > 0
       ? minutesRead
       : computedMinutesRead
+}
+
+/**
+ * Retrieves filtered posts from the blog collection.
+ * In production, draft posts are filtered out.
+ */
+export async function getFilteredPosts() {
+  const posts = await getCollection('blog')
+
+  return import.meta.env.DEV
+    ? posts
+    : posts.filter((post) => !post.data.draft)
+}
+
+/**
+ * Sorts posts by publication date, newest first.
+ */
+export function getSortedPosts<T extends { data: { pubDate: Date } }>(
+  posts: T[]
+) {
+  return [...posts].sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  )
 }
 
 /**

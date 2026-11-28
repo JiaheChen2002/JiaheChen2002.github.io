@@ -1,0 +1,86 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import StandardLayout from '~/layouts/StandardLayout.astro'
+import { getCollection } from 'astro:content'
+import readingTime from 'reading-time'
+import { formatDate } from '~/utils/datetime'
+import { withBasePath } from '~/utils/path'
+
+const posts = (await getCollection('blog'))
+  .filter((post) => import.meta.env.DEV || !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+
+const title = 'Blog'
+const subtitle = 'Notes on research, engineering, and the occasional detour'
+
+const postsByYear = posts.reduce<Record<number, typeof posts>>((acc, post) => {
+  const year = post.data.pubDate.getFullYear()
+  ;(acc[year] ??= []).push(post)
+  return acc
+}, {})
+
+const years = Object.keys(postsByYear)
+  .map(Number)
+  .sort((a, b) => b - a)
+---
+
+<BaseLayout title={title} description={subtitle} bgType="rose" ogImage={true}>
+  <StandardLayout class="max-w-200" title={title} subtitle={subtitle}>
+    <div slot="article" class="flex flex-col gap-10">
+      {
+        posts.length === 0 && (
+          <p class="op-60">
+            No posts yet. Add a Markdown file under{' '}
+            <code class="text-sm">src/content/blog/</code> to publish one.
+          </p>
+        )
+      }
+      {
+        years.map((year) => (
+          <section>
+            <h2 class="text-6 font-medium mb-1 op-80">{year}</h2>
+            <ul class="flex flex-col">
+              {postsByYear[year].map((post) => {
+                const minutesRead =
+                  post.data.minutesRead === false
+                    ? 0
+                    : typeof post.data.minutesRead === 'number'
+                      ? post.data.minutesRead
+                      : Math.ceil(readingTime(post.body ?? '').minutes)
+                return (
+                  <li class="py-3 border-b border-[#8882] last:border-b-0">
+                    <a
+                      class="group flex flex-col gap-1"
+                      href={withBasePath(`/blog/${post.id}/`)}
+                    >
+                      <span class="flex flex-wrap items-baseline gap-x-2">
+                        <span class="text-4.4 group-hover:underline">
+                          {post.data.title}
+                        </span>
+                        {post.data.draft && (
+                          <span class="text-xs px-1.5 py-0.5 rounded bg-[#88888822] op-70">
+                            draft
+                          </span>
+                        )}
+                      </span>
+                      {post.data.description && (
+                        <span class="text-sm op-60">{post.data.description}</span>
+                      )}
+                      <span class="text-xs op-45 flex flex-wrap gap-x-2">
+                        <span>{formatDate(post.data.pubDate)}</span>
+                        {minutesRead > 0 && <span>· {minutesRead} min read</span>}
+                        {post.data.tags.length > 0 && (
+                          <span>· {post.data.tags.join(' / ')}</span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </StandardLayout>
+</BaseLayout>

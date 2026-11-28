@@ -15,6 +15,12 @@ export const SITE: Site = {
 export const UI: Ui = {
   internalNavs: [
     {
+      path: '/blog',
+      title: 'Blog',
+      displayMode: 'alwaysText',
+      text: 'Blog',
+    },
+    {
       path: '/publications',
       title: 'Publications',
       displayMode: 'alwaysText',
@@ -80,10 +86,18 @@ export const FEATURES: Features = {
       authorOrBrand: `${SITE.title}`,
       fallbackTitle: `${SITE.description}`,
       fallbackBgType: 'plum',
-      collections: [],
+      collections: [{ collection: 'blog', pathnamePrefix: '/blog' }],
     },
   ],
-  toc: false,
+  toc: [
+    true,
+    {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 4,
+      displayPosition: 'right',
+      displayMode: 'content',
+    },
+  ],
   share: false,
   giscus: false,
   search: false,
