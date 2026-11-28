@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content'
+
+import BaseLayout from '~/layouts/BaseLayout.astro'
+import StandardLayout from '~/layouts/StandardLayout.astro'
+
+const publications = await getCollection('publications')
+
+const SELF = 'Jiahe Chen'
+
+const ccfColor: Record<string, string> = {
+  A: 'text-[#b22222]',
+  B: 'text-[#b76e00]',
+  C: 'text-[#3566a8]',
+}
+
+const byYear = publications
+  .map((entry) => entry.data)
+  .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title))
+  .reduce<Record<number, (typeof publications)[number]['data'][]>>(
+    (acc, item) => {
+      ;(acc[item.year] ??= []).push(item)
+      return acc
+    },
+    {}
+  )
+
+const years = Object.keys(byYear)
+  .map(Number)
+  .sort((a, b) => b - a)
+
+const title = 'Publications'
+const subtitle = 'Selected peer-reviewed papers and preprints'
+const description =
+  'Publications by Jiahe Chen on semi-supervised learning, vision-language models, and agent systems.'
+---
+
+<BaseLayout title={title} description={description} bgType="dot" ogImage={true}>
+  <StandardLayout class="max-w-200" title={title} subtitle={subtitle}>
+    <div slot="article" class="flex flex-col gap-10">
+      {
+        years.map((year) => (
+          <section>
+            <h2 class="text-6 font-medium mb-1 op-80">{year}</h2>
+            <ul class="flex flex-col gap-5">
+              {byYear[year].map((item) => (
+                <li class="flex flex-col gap-1">
+                  <div class="flex items-start gap-2 leading-6">
+                    <span class="flex-auto">{item.title}</span>
+                    {item.note && (
+                      <span class="shrink-0 text-xs px-1.5 py-0.5 rounded bg-[#88888822] op-70">
+                        {item.note}
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-sm op-60 leading-5">
+                    {item.authors.map((author, i) => (
+                      <>
+                        {i > 0 && <span>, </span>}
+                        {author === SELF ? (
+                          <strong class="op-100 font-600">{author}</strong>
+                        ) : (
+                          <span>{author}</span>
+                        )}
+                      </>
+                    ))}
+                  </div>
+                  <div class="text-sm flex flex-wrap items-center gap-2">
+                    <em class="op-70">{item.venue}</em>
+                    {item.ccf !== 'N/A' && (
+                      <span class={`text-xs ${ccfColor[item.ccf] ?? ''}`}>
+                        CCF-{item.ccf}
+                      </span>
+                    )}
+                    {item.link && (
+                      <a
+                        class="text-xs underline op-60 hover:op-100"
+                        href={item.link}
+                      >
+                        [link]
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </StandardLayout>
+</BaseLayout>

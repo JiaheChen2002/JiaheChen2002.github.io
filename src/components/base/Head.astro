@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
 import {
@@ -76,10 +75,14 @@ const webPageData = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font -->
-<Font cssVariable="--font-sans" preload />
-<Font cssVariable="--font-mono" />
-<Font cssVariable="--font-condensed" />
+<!-- Fonts: self-hosted via @font-face in src/styles/main.css -->
+<link
+  rel="preload"
+  href="/fonts/inter-400.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
 
 <!-- Primary Metadata -->
 <title>{pageTitle}</title>

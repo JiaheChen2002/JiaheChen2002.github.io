@@ -1,4 +1,5 @@
-import { experimental_getFontFileURL, fontData } from 'astro:assets'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { decode } from 'html-entities'
 import satori from 'satori'
 import sharp from 'sharp'
@@ -8,7 +9,9 @@ import { ogImageMarkup } from '~/utils/og-image/template/markup'
 import type { html } from 'satori-html'
 import type { BgType } from '~/types'
 
-const fontDataCache = new Map<string, Promise<ArrayBuffer | undefined>>()
+const OG_FONT_PATH = join(process.cwd(), 'public', 'fonts', 'inter-400.ttf')
+
+let ogFontDataPromise: Promise<ArrayBuffer> | undefined
 
 /**
  * Recursively unescapes HTML entities in a given virtual DOM node's children.
@@ -32,54 +35,31 @@ function unescapeHTML(node: ReturnType<typeof html>) {
 }
 
 /**
- * Resolves the URL of the Satori-compatible WOFF font file for `--font-og-sans` style.
+ * Loads the bundled Satori-compatible TTF font (self-hosted, no network needed).
  */
-function resolveSatoriFontUrl(requestUrl: URL) {
-  const font = fontData['--font-og-sans']?.find(
-    (item) => item.style === 'normal'
-  )
-  const source = font?.src.find((item) => item.format === 'woff')
-  if (!source)
-    throw new Error(
-      "Unable to find a Satori-compatible WOFF source for '--font-og-sans'."
-    )
+async function getSatoriFontData() {
+  ogFontDataPromise ??= readFile(OG_FONT_PATH).then((buffer) => {
+    const arrayBuffer = new ArrayBuffer(buffer.byteLength)
+    new Uint8Array(arrayBuffer).set(buffer)
+    return arrayBuffer
+  })
 
-  return experimental_getFontFileURL(source.url, requestUrl)
-}
-
-/**
- * Caches and retrieves the Satori font data for the given request URL.
- */
-async function getSatoriFontData(requestUrl: URL) {
-  const fontUrl = resolveSatoriFontUrl(requestUrl)
-  let fontDataPromise = fontDataCache.get(fontUrl)
-
-  if (!fontDataPromise) {
-    fontDataPromise = fetch(fontUrl).then(async (response) => {
-      if (!response.ok) throw new Error('Failed to fetch OG font file')
-      return response.arrayBuffer()
-    })
-    fontDataCache.set(fontUrl, fontDataPromise)
-  }
-
-  return fontDataPromise
+  return ogFontDataPromise
 }
 
 /**
  * Generates an Open Graph image as a PNG buffer.
- * @see https://docs.astro.build/en/guides/fonts/#accessing-font-data-programmatically
  */
 export async function generateOgImageBuffer(
   authorOrBrand: string,
   title: string,
   bgType: BgType,
-  requestUrl: URL
+  _requestUrl: URL
 ) {
   const node = ogImageMarkup(authorOrBrand, title, bgType)
   unescapeHTML(node)
 
-  const satoriFontData = await getSatoriFontData(requestUrl)
-  if (!satoriFontData) throw new Error('Failed to fetch OG font file')
+  const satoriFontData = await getSatoriFontData()
 
   const svg = await satori(node, {
     // debug: true,

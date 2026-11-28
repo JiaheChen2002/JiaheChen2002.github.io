@@ -185,6 +185,38 @@ export const projectSchema = z.object({
   category: z.string().describe('**Required**. Category of the project.'),
 })
 
+/* Publications */
+export const publicationSchema = z.object({
+  title: z.string().describe('**Required**. Title of the publication.'),
+  authors: z
+    .array(z.string())
+    .describe(
+      "**Required**. Ordered list of author names. The site owner's own name is emphasized automatically."
+    ),
+  venue: z
+    .string()
+    .describe('**Required**. Venue short name, e.g. `ECCV 2026` or `arXiv`.'),
+  year: z.coerce
+    .number()
+    .describe('**Required**. Publication year, used for grouping.'),
+  kind: z
+    .enum(['conference', 'journal', 'preprint'])
+    .default('conference')
+    .describe('Optional. Publication kind, used for the venue badge.'),
+  ccf: z
+    .enum(['A', 'B', 'C', 'N/A'])
+    .default('N/A')
+    .describe('Optional. CCF ranking shown as a colored badge.'),
+  note: z
+    .string()
+    .default('')
+    .describe('Optional. Extra note, e.g. `Spotlight` or `Oral`.'),
+  link: z
+    .string()
+    .default('')
+    .describe('Optional. URL to the paper page, arXiv, or PDF.'),
+})
+
 /* Photos */
 export const photoSchema = z.object({
   id: z

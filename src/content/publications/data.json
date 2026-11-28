@@ -1,0 +1,190 @@
+[
+    {
+        "title":  "Geometric Gradient Rectification for Safe Open-Set Semi-Supervised Learning",
+        "authors":  [
+                        "Jiahe Chen",
+                        "Qian Shao",
+                        "Qiyuan Chen",
+                        "Jiaying He",
+                        "Hongxia Xu",
+                        "Jian Wu"
+                    ],
+        "venue":  "ECCV 2026",
+        "year":  2026,
+        "kind":  "conference",
+        "ccf":  "B",
+        "note":  "",
+        "link":  "https://github.com/JiaheChen2002/GGR",
+        "id":  "ggr-eccv2026"
+    },
+    {
+        "title":  "DREAM: Distribution-aware Re-sampling with Equiangular Alignment Mechanism for Long-Tailed Semi-Supervised Learning",
+        "authors":  [
+                        "Qian Shao",
+                        "Jiahe Chen",
+                        "Qiyuan Chen",
+                        "Qianqian Tang",
+                        "Jintai Chen",
+                        "Hongxia Xu",
+                        "Jiangrui Kang",
+                        "Jian Wu"
+                    ],
+        "venue":  "ICME 2026",
+        "year":  2026,
+        "kind":  "conference",
+        "ccf":  "B",
+        "note":  "Spotlight",
+        "link":  "",
+        "id":  "dream-icme2026"
+    },
+    {
+        "title":  "Learning What Matters: Dynamic Dimension Selection and Aggregation for Interpretable Vision-Language Reward Modeling",
+        "authors":  [
+                        "Qiyuan Chen",
+                        "Hongsen Huang",
+                        "Jiahe Chen",
+                        "Qian Shao",
+                        "Jintai Chen",
+                        "Hongxia Xu",
+                        "Renjie Hua",
+                        "Chuan Ren",
+                        "Jian Wu"
+                    ],
+        "venue":  "ACL 2026",
+        "year":  2026,
+        "kind":  "conference",
+        "ccf":  "A",
+        "note":  "",
+        "link":  "",
+        "id":  "learning-what-matters-acl2026"
+    },
+    {
+        "title":  "CoLA: Co-Calibrated Logit Adjustment for Long-Tailed Semi-Supervised Learning",
+        "authors":  [
+                        "Qian Shao",
+                        "Qiyuan Chen",
+                        "Jiahe Chen",
+                        "Zepeng Li",
+                        "Qianqian Tang",
+                        "Hongxia Xu",
+                        "Jian Wu"
+                    ],
+        "venue":  "ICLR 2026",
+        "year":  2026,
+        "kind":  "conference",
+        "ccf":  "A",
+        "note":  "",
+        "link":  "",
+        "id":  "cola-iclr2026"
+    },
+    {
+        "title":  "AI-powered TargetMap: Enabling System-level Target Discovery through Full-path Reasoning on a Unified Knowledge Graph",
+        "authors":  [
+                        "Xizhi Jin",
+                        "Sijie Wang",
+                        "Jiahe Chen",
+                        "Shuhao Shen",
+                        "Fangjie Yan",
+                        "Jian Wu",
+                        "Qiaojun He",
+                        "Hongxia Xu",
+                        "Ruijia Wu",
+                        "Ji Cao",
+                        "Bo Yang"
+                    ],
+        "venue":  "iScience",
+        "year":  2026,
+        "kind":  "journal",
+        "ccf":  "N/A",
+        "note":  "",
+        "link":  "",
+        "id":  "targetmap-iscience2026"
+    },
+    {
+        "title":  "Curing Semantic Drift: A Dynamic Approach to Grounding Generation in Large Vision-Language Models",
+        "authors":  [
+                        "Jiahe Chen",
+                        "Jiaying He",
+                        "Qian Shao",
+                        "Qiyuan Chen",
+                        "Jiahe Ying",
+                        "Hongxia Xu",
+                        "Jintai Chen",
+                        "Jianwei Zheng",
+                        "Jian Wu"
+                    ],
+        "venue":  "arXiv",
+        "year":  2025,
+        "kind":  "preprint",
+        "ccf":  "N/A",
+        "note":  "",
+        "link":  "https://github.com/JiaheChen2002/DLC",
+        "id":  "dlc-arxiv2025"
+    },
+    {
+        "title":  "Icon2: Aligning Large Language Models Using Self-Synthetic Preference Data via Inherent Regulation",
+        "authors":  [
+                        "Qiyuan Chen",
+                        "Hongsen Huang",
+                        "Qian Shao",
+                        "Jiahe Chen",
+                        "Jintai Chen",
+                        "Hongxia Xu",
+                        "Jian Wu"
+                    ],
+        "venue":  "EMNLP 2025",
+        "year":  2025,
+        "kind":  "conference",
+        "ccf":  "B",
+        "note":  "",
+        "link":  "",
+        "id":  "icon2-emnlp2025"
+    },
+    {
+        "title":  "BioGraphFusion: Graph Knowledge Embedding for Biological Completion and Reasoning",
+        "authors":  [
+                        "Yitong Lin",
+                        "Jiaying He",
+                        "Jiahe Chen",
+                        "Xinnan Zhu",
+                        "Jianwei Zheng",
+                        "Tao Bo"
+                    ],
+        "venue":  "Bioinformatics",
+        "year":  2025,
+        "kind":  "journal",
+        "ccf":  "A",
+        "note":  "",
+        "link":  "",
+        "id":  "biographfusion-2025"
+    },
+    {
+        "title":  "A Bioinspired Mineralized Collagen Scaffold Promotes Enthesis Healing and Activates Gli1 Expression in Preclinical Models",
+        "authors":  [
+                        "Collaborative work"
+                    ],
+        "venue":  "Science Translational Medicine",
+        "year":  2025,
+        "kind":  "journal",
+        "ccf":  "N/A",
+        "note":  "",
+        "link":  "",
+        "id":  "mineralized-collagen-stm2025"
+    },
+    {
+        "title":  "Decoupled Competitive Framework for Semi-supervised Medical Image Segmentation",
+        "authors":  [
+                        "Jiahe Chen",
+                        "Jiahe Ying",
+                        "Shen Wang",
+                        "Jianwei Zheng"
+                    ],
+        "venue":  "ECAI 2024",
+        "year":  2024,
+        "kind":  "conference",
+        "ccf":  "B",
+        "note":  "",
+        "link":  "https://github.com/JiaheChen2002/DCF",
+        "id":  "dcf-ecai2024"
+    }
+]

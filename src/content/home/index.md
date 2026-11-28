@@ -1,85 +1,57 @@
-Glad you made it here! This is a flexible and feature-rich :link[Astro 7]{id=withastro/astro} theme for developers and creators, inspired by the minimalist style of :link[antfu.me]{id=https://antfu.me/ img=https://github.com/antfu.png .rounded}. The design has been refined and its functionality expanded for greater flexibility.
+<div class="flex items-center gap-4 mb-6">
+  <img src="/avatar.png" alt="Jiahe Chen" class="w-16 h-16 rounded-full object-cover op-90" />
+  <div>
+    <div class="text-4.5 font-medium">Jiahe Chen</div>
+    <div class="op-60 text-sm">Ph.D. student @ Zhejiang University</div>
+  </div>
+</div>
 
-This live demo will guide you through setup and customization, offering helpful insights along the way. Enjoy exploring all the features this theme provides! ✨
+Hi, I'm **Jiahe Chen** — a first-year Ph.D. student in Computer Science and Technology at :link[Zhejiang University]{id=https://www.zju.edu.cn/}. I work on **trustworthy machine learning**, **multimodal intelligence**, and **agent systems**.
 
-**Optimized Infrastructure**
+My current research focuses on **semi-supervised learning**, **long-tailed recognition**, **vision-language models**, and **LLM agents**. I'm especially interested in making learning systems safe and reliable when the supervision is scarce and the label space is open.
 
-- Zero UI Framework
-- [SEO-Friendly](./shorts/about-seo-and-accessibility/)
-- [Auto-Generated RSS Feed](./shorts/rss-subscription-scope/)
-- [Dynamic OG Image Generation](./blog/about-open-graph-images/)
-- [Subpath Deployment](./blog/basic-configuration/#configuring-site) Support
-- [Unified Font Management](./shorts/font-setup-and-usage/)
-- Optimized and Responsive Images
-- VS Code Snippets for Fast Coding
-- [Well-Structured Project](./blog/project-structure/)
-- High [Lighthouse Performance](./shorts/lighthouse-scores/)
+I'm fortunate to work with :link[Qiyuan Chen]{id=https://qychen2001.github.io/}, :link[Qian Shao]{id=https://abeier87.github.io/}, and many outstanding collaborators from academia and industry.
 
-**Content Management**
+**🔥 News**
 
-- Markdown & MDX Support
-- [Math Equations Rendering](./shorts/choosing-a-math-rendering-engine/)
-- [Callouts (Alerts/Admonitions)](./blog/markdown-mdx-extended-features/#callouts-alertsadmonitions)
-- [Code Syntax Highlighting & Annotations](./blog/markdown-mdx-extended-features/#fully-featured-code-blocks)
-- Ready-To-Use [Remark Directives](./blog/markdown-mdx-extended-features/#image-caption--link-image)
-- Customizable Layouts, Views, and Navigation
-- [Configurable Animated Backgrounds](./shorts/page-backgrounds/) (Take a look around!)
-- [Showcase Your GitHub Releases and PRs](./blog/customizing-github-activity-pages)
-- [Highlight Your Creative Work or Curated Posts](./blog/recreating-current-pages/#highlights)
-- [Share Your Short Notes or Quick Thoughts](./blog/recreating-current-pages/#shorts)
-- [Create Your Personal Gallery](./blog/recreating-current-pages/#photos)
-
-**User Experience**
-
-- Responsive Layout
-- Full-Platform TOC Support
-- [Flexible Tag Filtering](./shorts/tag-filter-in-list-and-card-views)
-- Light & Dark Modes Toggle
-- Smooth View Transitions
-- Loading Progress Indicator
-- [Search Functionality](./shorts/search-functionality/)
-- [Image Zoom Preview](./shorts/image-zoom/)
-- Social Media Sharing
-- [Integrated Giscus Comments](./blog/advanced-configuration/#configure-giscus-comments)
-- [Accessibility Enhancements](./shorts/about-seo-and-accessibility/)
-- Keyboard-Friendly
-
-> [More features](https://github.com/users/lin-stephanie/projects/4) are continuously being added! 🚀
+- **2026.06** One paper was accepted by **ECCV 2026** — [Geometric Gradient Rectification for Safe Open-Set Semi-Supervised Learning](./publications/).
+- **2026.06** **YumGo!** won the Silver Award at the Douyin AI Transformer Hackathon (Yangtze River Delta region).
+- **2026.04** **Poco** reached **1.3k+ GitHub stars**, won the Gold Award at the Global Hackathon Zhejiang University station, and placed third in the AIHackathonTour finals.
+- **2026** Collaborative works were accepted by **ACL 2026** and **ICLR 2026**, and **DREAM** was selected as an **ICME 2026 Spotlight**.
+- **2025.09** I joined Zhejiang University as a direct Ph.D. student, advised within Prof. Jian Wu's group.
+- **2025** **Icon2** was accepted by **EMNLP 2025**.
+- **2024.10** I received the **National Scholarship**.
+- **2024.07** My first paper was accepted by **ECAI 2024**.
 
 ---
 
-<p>
-  Visit the theme's
-  <a
-    class="inline-block ml-1.5 op-75"
-    href="https://github.com/lin-stephanie/astro-antfustyle-theme"
-  >
-  <span i-simple-icons-github></span> GitHub repo</a>
-</p>
+**📖 Education**
+
+- *2025.09 – 2030.06 (expected)*, Ph.D. in Computer Science and Technology, :link[College of Computer Science and Technology]{id=http://www.cs.zju.edu.cn/}, Zhejiang University.
+- *2021.09 – 2025.06*, B.Eng. in Software Engineering, :link[School of Computer Science and Technology]{id=https://cs.zjut.edu.cn/}, Zhejiang University of Technology, advised by Prof. :link[Jianwei Zheng]{id=https://homepage.zjut.edu.cn/zjw/}.
+
+**🎖 Honors**
+
+- National Scholarship
+- Zhejiang Provincial Government Scholarship
+- Zhejiang Provincial Outstanding Graduate
+
+---
 
 <p>
   <span class="inline-block mr-1.5 mb-2">Find me on</span>
   <span class="inline-flex flex-wrap gap-2 op-75">
-    <a href="https://github.com/lin-stephanie/astro-antfustyle-theme">
+    <a href="https://github.com/JiaheChen2002">
       <span i-simple-icons-github></span> GitHub</a>
-    <a href="https://github.com/lin-stephanie/astro-antfustyle-theme">
-      <span i-ri-twitter-x-fill></span> Twitter</a>
-    <a href="https://github.com/lin-stephanie/astro-antfustyle-theme">
-      <span i-simple-icons-instagram></span> Instagram</a>
-    <a href="https://github.com/lin-stephanie/astro-antfustyle-theme">
-      <span i-simple-icons-mastodon></span> Mastodon</a>
-    <a href="https://github.com/lin-stephanie/astro-antfustyle-theme">
-      <span i-simple-icons-youtube></span> YouTube</a>
+    <a href="https://scholar.google.com/citations?user=5cw7ZksAAAAJ&hl=en">
+      <span i-simple-icons-googlescholar></span> Google Scholar</a>
+    <a href="mailto:cjhfighting@163.com">
+      <span i-ph-envelope-simple-duotone></span> Email</a>
   </span>
 </p>
 
----
-
-If you find this theme helpful, consider supporting the project maintainer or the style designer. Your support means more than you know. Thank you! ❤️
-
-<div class="flex flex-wrap gap-4">
-  <a class="btn-rose" href="https://github.com/sponsors/lin-stephanie">
-    <span class="i-ph-heart-duotone"></span> Support Stephanie Lin (Maintainer)</a>
-  <a class="btn-yellow" href="https://github.com/sponsors/antfu">
-    <span class="i-ph-lightning-duotone"></span> Support Anthony Fu (Designer)</a>
-</div>
+<p class="text-sm op-55">
+  This site is built with Astro on the
+  <a href="https://github.com/lin-stephanie/astro-antfustyle-theme">Astro AntfuStyle Theme</a>,
+  deployed to GitHub Pages through GitHub Actions.
+</p>

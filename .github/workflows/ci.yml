@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ci:
     strategy:
@@ -23,12 +27,8 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
         node: [lts/*]
       fail-fast: false
-    env:
-      GITHUB_TOKEN: ${{ secrets.GH_TOKEN_FOR_LOADER }}
-
-    if: github.repository == 'lin-stephanie/astro-antfustyle-theme'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
@@ -42,7 +42,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 11
+          version: 10
 
       - name: Get pnpm store directory
         shell: bash
@@ -72,8 +72,8 @@ jobs:
       - name: ✅ Verify build output
         shell: bash
         run: |
-          if [ ! -d "./dist" ]; then
-            echo "Build failed: dist directory not found."
+          if [ ! -f "./dist/index.html" ]; then
+            echo "Build failed: dist/index.html not found."
             exit 1
           else
             echo "Build succeeded! 🎉"

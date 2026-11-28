@@ -1,4 +1,4 @@
-import { defineConfig, fontProviders, logHandlers } from 'astro/config'
+import { defineConfig, logHandlers } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import robotsTxt from 'astro-robots-txt'
 import unocss from 'unocss/astro'
@@ -9,26 +9,6 @@ import { unified } from '@astrojs/markdown-remark'
 import { remarkPlugins, rehypePlugins } from './plugins'
 import { SITE } from './src/config'
 
-const sansFallbacks = [
-  'ui-sans-serif',
-  'system-ui',
-  '"Apple Color Emoji"',
-  '"Segoe UI Emoji"',
-  '"Segoe UI Symbol"',
-  '"Noto Color Emoji"',
-  'sans-serif',
-]
-
-const monoFallbacks = [
-  'ui-monospace',
-  'SFMono-Regular',
-  'Menlo',
-  'Monaco',
-  'Consolas',
-  '"Liberation Mono"',
-  '"Courier New"',
-  'monospace',
-]
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -51,55 +31,6 @@ export default defineConfig({
       rehypePlugins: rehypePlugins,
     }),
   },
-  fonts: [
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Inter',
-      cssVariable: '--font-sans',
-      weights: ['100 900'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      formats: ['woff2'],
-      fallbacks: sansFallbacks,
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'DM Mono',
-      cssVariable: '--font-mono',
-      weights: [400],
-      styles: ['normal'],
-      subsets: ['latin'],
-      formats: ['woff2'],
-      fallbacks: monoFallbacks,
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Roboto Condensed',
-      cssVariable: '--font-condensed',
-      weights: [400],
-      styles: ['normal'],
-      subsets: ['latin'],
-      formats: ['woff2'],
-      fallbacks: sansFallbacks,
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Inter',
-      cssVariable: '--font-og-sans',
-      weights: [400],
-      styles: ['normal'],
-      subsets: ['latin'],
-      formats: ['woff'],
-      fallbacks: sansFallbacks,
-      options: {
-        experimental: {
-          variableAxis: {
-            opsz: ['24'],
-          },
-        },
-      },
-    },
-  ],
   image: {
     // https://docs.astro.build/en/guides/images/#responsive-image-behavior
     // Used for all local (except `/public`) and authorized remote images using `![]()` syntax; not configurable per-image
